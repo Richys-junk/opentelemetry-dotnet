@@ -33,7 +33,7 @@ jobs:
 
   detect-changes:
     name: Detect changes
-    runs-on: windows-2025
+    runs-on: blacksmith-4vcpu-windows-2025
     outputs:
       changes: ${{ steps.changes.outputs.changes }}
     steps:
@@ -172,7 +172,7 @@ jobs:
       || contains(needs.detect-changes.outputs.changes, 'otlp')
       || contains(needs.detect-changes.outputs.changes, 'build')
       || contains(needs.detect-changes.outputs.changes, 'shared')
-    runs-on: ubuntu-26.04
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     strategy:
       fail-fast: ${{ github.event_name == 'merge_group' }}
       matrix:
@@ -181,7 +181,7 @@ jobs:
       FRAMEWORK_VERSION: ${{ matrix.version }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           filter: 'tree:0'
           persist-credentials: false
@@ -249,14 +249,14 @@ jobs:
       || contains(needs.detect-changes.outputs.changes, 'instrumentation')
       || contains(needs.detect-changes.outputs.changes, 'build')
       || contains(needs.detect-changes.outputs.changes, 'shared')
-    runs-on: ubuntu-26.04
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     strategy:
       fail-fast: ${{ github.event_name == 'merge_group' }}
       matrix:
         version: [ net8.0, net9.0, net10.0 ]
     steps:
       - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: useblacksmith/checkout@v1 # v7.0.1
         with:
           filter: 'tree:0'
           persist-credentials: false
@@ -278,9 +278,9 @@ jobs:
       matrix:
         os:
           # renovate: datasource=github-runners depType=github-runner
-          - ubuntu-26.04
+          - blacksmith-4vcpu-ubuntu-2604
           # renovate: datasource=github-runners depType=github-runner
-          - windows-2025
+          - blacksmith-4vcpu-windows-2025
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
@@ -367,7 +367,7 @@ jobs:
       concurrency-tests
       ]
     if: always()
-    runs-on: ubuntu-26.04
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
     - name: Report CI status
       shell: bash

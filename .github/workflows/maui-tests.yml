@@ -13,7 +13,7 @@ permissions: {}
 jobs:
   maui-tests:
     name: MAUI (Android) end-to-end tests
-    runs-on: ubuntu-26.04
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 30
 
     permissions:
