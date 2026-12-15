@@ -16,7 +16,7 @@ jobs:
       actions: read # Scan GitHub Actions workflows
       contents: read # Checkout the repository
       security-events: write # Store results in the Security tab
-    runs-on: windows-2025
+    runs-on: blacksmith-4vcpu-windows-2025
 
     strategy:
       fail-fast: ${{ inputs.trigger == 'merge_group' }}
@@ -55,7 +55,7 @@ jobs:
     name: results
     if: ${{ !cancelled() }}
     needs: [ analyze ]
-    runs-on: ubuntu-26.04
+    runs-on: blacksmith-4vcpu-ubuntu-2604
 
     steps:
       - name: Report status

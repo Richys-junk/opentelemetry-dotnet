@@ -10,7 +10,7 @@ permissions: {}
 jobs:
   check-dotnet-format:
     name: Check for changes
-    runs-on: ubuntu-26.04
+    runs-on: blacksmith-4vcpu-ubuntu-2604
 
     outputs:
       include-args: ${{ steps.check.outputs.include-args }}
@@ -58,7 +58,7 @@ jobs:
   run-dotnet-format:
     name: 'Run dotnet format (${{ matrix.name }})'
     needs: [check-dotnet-format]
-    runs-on: windows-2025
+    runs-on: blacksmith-4vcpu-windows-2025
     if: ${{ needs.check-dotnet-format.outputs.run-format == 'true' }}
 
     permissions:

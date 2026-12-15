@@ -9,7 +9,7 @@ permissions:
 jobs:
   run-docfx-build:
     name: Build docfx
-    runs-on: windows-2025
+    runs-on: blacksmith-4vcpu-windows-2025
 
     steps:
     - name: Checkout code

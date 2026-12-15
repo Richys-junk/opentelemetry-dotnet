@@ -9,7 +9,7 @@ permissions:
 jobs:
   run-package-validation-stable:
     name: Validate packages (stable)
-    runs-on: windows-2025
+    runs-on: blacksmith-4vcpu-windows-2025
 
     steps:
     - name: Checkout code
@@ -45,7 +45,7 @@ jobs:
 
   run-package-validation-experimental:
     name: Validate packages (experimental)
-    runs-on: windows-2025
+    runs-on: blacksmith-4vcpu-windows-2025
 
     steps:
     - name: Checkout code
