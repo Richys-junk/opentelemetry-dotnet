@@ -20,7 +20,7 @@ on:
         required: false
         type: string
       os-list:
-        default: '[ "windows-2025", "windows-11-arm", "ubuntu-26.04", "ubuntu-26.04-arm" ]'
+        default: '[ "windows-2025", "windows-11-arm", "blacksmith-4vcpu-ubuntu-2604", "blacksmith-4vcpu-ubuntu-2604-arm" ]'
         required: false
         type: string
       tfm-list:
